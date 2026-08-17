@@ -22,14 +22,16 @@ from docx.shared import Inches, Pt, RGBColor
 
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT_DIR = ROOT / "output"
-ASSET_DIR = OUT_DIR / "white_goods_report_assets"
-OUT_DIR.mkdir(exist_ok=True)
-ASSET_DIR.mkdir(exist_ok=True)
+REPORT_DIR = ROOT / "docs" / "04_行业研究"
+DATA_DIR = ROOT / "data" / "白色家电"
+ASSET_DIR = REPORT_DIR / "白色家电报告_assets"
+REPORT_DIR.mkdir(parents=True, exist_ok=True)
+DATA_DIR.mkdir(parents=True, exist_ok=True)
+ASSET_DIR.mkdir(parents=True, exist_ok=True)
 
 REPORT_DATE = "2026-08-07"
-REPORT_PATH = OUT_DIR / f"白色家电行业发展与股价盈利周期研究_{REPORT_DATE}.docx"
-DATA_PATH = OUT_DIR / f"白色家电龙头历史数据_{REPORT_DATE}.csv"
+REPORT_PATH = REPORT_DIR / f"白色家电行业发展与股价盈利周期研究_{REPORT_DATE}.docx"
+DATA_PATH = DATA_DIR / f"白色家电龙头历史数据_{REPORT_DATE}.csv"
 
 COMPANIES = {
     "美的集团": {"code": "000333", "secid": "0.000333", "secucode": "000333.SZ", "color": "#246BCE"},
